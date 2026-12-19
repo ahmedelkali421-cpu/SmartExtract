@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use SmartExtract in research or a project, please cite it."
+title: "SmartExtract"
+version: 1.0.0
+date-released: "2026-12-19"
+authors:
+  - family-names: "ELKALI"
+    given-names: "AHMED"
+repository-code: "https://github.com/ahmedelkali421-cpu/SmartExtract"
+license: MIT
+type: software
