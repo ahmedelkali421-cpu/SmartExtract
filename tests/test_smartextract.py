@@ -18,7 +18,10 @@ class DiscoverVolumesTests(unittest.TestCase):
             for number in range(1, 11):
                 (root / f"media.part{number}.rar").touch()
             volumes = smartextract.discover_volumes(root / "media.part1.rar")
-            self.assertEqual([p.name for p in volumes], [f"media.part{n}.rar" for n in range(1, 11)])
+            self.assertEqual(
+                [p.name for p in volumes],
+                [f"media.part{n}.rar" for n in range(1, 11)],
+            )
 
     def test_missing_part_is_reported(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -32,7 +35,7 @@ class DiscoverVolumesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / "media.part1.rar").touch()
-            (root / "media.part2.rar').touch()
+            (root / "media.part2.rar").touch()
             with self.assertRaisesRegex(ValueError, "first volume"):
                 smartextract.discover_volumes(root / "media.part2.rar")
 
@@ -43,7 +46,10 @@ class DiscoverVolumesTests(unittest.TestCase):
             (root / "backup.r00").touch()
             (root / "backup.r01").touch()
             volumes = smartextract.discover_volumes(root / "backup.rar")
-            self.assertEqual([p.name for p in volumes], ["backup.rar", "backup.r00", "backup.r01"])
+            self.assertEqual(
+                [p.name for p in volumes],
+                ["backup.rar", "backup.r00", "backup.r01"],
+            )
 
     def test_legacy_gap_is_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -66,8 +72,14 @@ class SafeMemberPathTests(unittest.TestCase):
                 smartextract.validate_member_name(name)
 
     def test_unsafe_names_are_rejected(self):
-        for name in ("../evil.txt", "..\\evil.txt", "C:\\Windows\\evil.dll",
-                     "\\\\server\\share\\evil.txt", "folder:stream", "NUL.txt"):
+        for name in (
+            "../evil.txt",
+            "..\\evil.txt",
+            "C:\\Windows\\evil.dll",
+            "\\\\server\\share\\evil.txt",
+            "folder:stream",
+            "NUL.txt",
+        ):
             with self.subTest(name=name):
                 with self.assertRaises(RuntimeError):
                     smartextract.validate_member_name(name)
