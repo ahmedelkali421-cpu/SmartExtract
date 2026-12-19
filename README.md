@@ -157,9 +157,13 @@ py -m unittest discover -s tests -v
 
 The GitHub Actions workflow runs the unit tests and Python syntax compilation on Windows across supported Python versions. The actual DLL-backed extraction path still needs end-to-end testing with real RAR test archives on Windows.
 
-## Contributing
+## Contributing and community
 
-Bug reports, focused improvements, and tests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Use the issue templates to report defects or suggest enhancements.
+Bug reports, focused improvements, and tests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Use the issue templates to report defects or suggest enhancements. All participants are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Support
+
+For help with installation, the DLL, missing volumes, or common errors, see [SUPPORT.md](SUPPORT.md) and the [Arabic usage guide](docs/README_AR.md).
 
 ## Security
 
